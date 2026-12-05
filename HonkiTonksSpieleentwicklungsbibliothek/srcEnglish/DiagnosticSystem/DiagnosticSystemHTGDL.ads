@@ -15,6 +15,9 @@ package DiagnosticSystemHTGDL is
    procedure WholeNumber
      (NumberExtern : in Integer);
    
+   procedure Counting
+     (WhichNumberExtern : in Boolean);
+   
    procedure DecimalNumber
      (NumberExtern : in Float);
    
@@ -58,6 +61,9 @@ private
    KilobyteDivisor : constant Positive := ByteDivisor * 1_024;
    MegabyteDivisor : constant Positive := KilobyteDivisor * 1_024;
    MaximumNameLength : constant Positive := 255;
+   
+   CountingOne : Natural := 0;
+   CountingTwo : Natural := 0;
             
    FileSave : File_Type;
    

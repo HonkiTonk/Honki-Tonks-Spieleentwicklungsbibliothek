@@ -39,9 +39,34 @@ package body DiagnosticSystemHTGDL is
       use Ada.Wide_Wide_Text_IO;
    begin
       
-      Put_Line (NumberExtern'Wide_Wide_Image);
+      Put_Line (Item => NumberExtern'Wide_Wide_Image);
       
    end WholeNumber;
+   
+   
+   
+   procedure Counting
+     (WhichNumberExtern : in Boolean)
+   is
+      use Ada.Wide_Wide_Text_IO;
+   begin
+      
+      case
+        WhichNumberExtern
+      is
+         when True =>
+            CountingOne := CountingOne + 1;
+      
+            Put_Line (Item => 'A' & CountingOne'Wide_Wide_Image);
+            
+         when False =>
+            CountingTwo := CountingTwo + 1;
+      
+            Put_Line (Item => 'B' & CountingTwo'Wide_Wide_Image);
+      end case;
+      
+   end Counting;
+   
    
    
    procedure DecimalNumber
